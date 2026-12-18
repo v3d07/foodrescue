@@ -1,0 +1,20 @@
+{
+  "name": "foodrescue",
+  "version": "1.0.0",
+  "description": "FoodRescue — Real-time surplus food rescue with explainable local OCR allergen & use-by verification (Burch SaaS Hackathon, Card 4)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "reset": "node src/scripts/seed.js",
+    "seed:pack": "node src/scripts/seed.js",
+    "setup:ocr": "node src/scripts/download-ocr-data.js",
+    "test": "node test/integration.test.js"
+  },
+  "dependencies": {
+    "@gutenye/ocr-node": "^1.4.9",
+    "express": "^4.21.2",
+    "multer": "^1.4.5-lts.1",
+    "sharp": "^0.33.5",
+    "tesseract.js": "^5.1.1"
+  }
+}

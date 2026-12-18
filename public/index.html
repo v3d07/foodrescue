@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FoodRescue — Calm, Verified Local Food Rescue</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- ==================== STICKY COMPACT HEADER ==================== -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <!-- Original Brand Mark: Plate Passed Gently Between Two Hands -->
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M5 12.5h14" stroke="#FFBB64" stroke-width="2" stroke-linecap="round"/>
+            <path d="M7.5 12.5a4.5 4.5 0 0 1 9 0" stroke="#FAF8EF" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M3 16.5c2 0 3.2 1.2 5.2 1.2h7.6c1.5 0 2.7-.8 4.2-2.2" stroke="#E6EFDE" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="12" cy="6.2" r="1.1" fill="#FFBB64"/>
+          </svg>
+        </div>
+        <span class="brand-title">FoodRescue</span>
+        <span class="live-meta-pill tabular" id="live-meta-pill" title="Europe/Sarajevo time & live sync">
+          <span id="sse-dot" class="sse-dot"></span>
+          <span id="clock-display">--:--</span>
+        </span>
+      </div>
+
+      <!-- Desktop 4-Tab Center Navigation -->
+      <nav class="desktop-tabs" role="tablist" aria-label="Workspace navigation">
+        <button class="nav-tab active" role="tab" data-tab="board" aria-selected="true">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span>Explore</span>
+          <span class="nav-badge tabular" data-badge="board">0</span>
+        </button>
+        <button class="nav-tab" role="tab" data-tab="donor" aria-selected="false">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          <span>Donor</span>
+          <span class="nav-badge tabular" data-badge="donor">0</span>
+        </button>
+        <button class="nav-tab" role="tab" data-tab="review" aria-selected="false">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 3 4 7v6c0 5 3.5 7.5 8 8 4.5-.5 8-3 8-8V7l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span>Review</span>
+          <span class="nav-badge nav-badge-warn tabular" data-badge="review">0</span>
+        </button>
+        <button class="nav-tab" role="tab" data-tab="sponsor" aria-selected="false">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M3 17h18M6 17V9m6 8V5m6 12v-6"/></svg>
+          <span>Sponsor</span>
+          <span class="nav-badge tabular" data-badge="sponsor">0</span>
+        </button>
+      </nav>
+
+      <!-- Right Actions: Dev OCR Pill (when enabled) + My Pickups + Demo Tools Popover -->
+      <div class="topbar-actions">
+        <button id="btn-topbar-dev-ocr" class="dev-pill hidden" type="button" title="Open Full OCR Data Explorer">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="m8 9-3 3 3 3m8-6 3 3-3 3M14 5l-4 14"/></svg>
+          <span class="dev-pill-text">OCR Data</span>
+        </button>
+
+        <button id="btn-open-pickups" class="ticket-trigger-btn" type="button" aria-label="My pickups">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3a2 2 0 1 0 0 4v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3a2 2 0 1 0 0-4V7Z"/><path d="M10 9v6"/></svg>
+          <span class="btn-label">My pickups</span>
+          <span id="badge-my-pickups" class="nav-badge nav-badge-apricot tabular">0</span>
+        </button>
+
+        <details id="demo-tools-menu" class="demo-tools-menu">
+          <summary class="demo-tools-trigger" aria-label="Demo tools">
+            <svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08A1.65 1.65 0 0 0 10 3.09V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+            <span class="btn-label">Demo tools</span>
+          </summary>
+          <div class="demo-tools-panel">
+            <div id="demo-clock-status" class="tabular" style="font-size:0.8rem;color:var(--muted);">Clock: Europe/Sarajevo</div>
+            <div class="demo-clock-row">
+              <input id="input-demo-clock" type="text" placeholder="2026-12-18 19:30" aria-label="Simulated Sarajevo clock" />
+              <button id="btn-set-clock" class="btn btn-sm btn-secondary" type="button">Set</button>
+            </div>
+            <div class="btn-row">
+              <button id="btn-return-live-clock" class="btn btn-sm btn-secondary" type="button">Live clock</button>
+              <button id="btn-reset-demo" class="btn btn-sm btn-danger-outline" type="button">Reset Sample Pack</button>
+            </div>
+            <div class="dev-tools-section">
+              <div class="dev-tools-title">Developer Options</div>
+              <label class="checkbox-inline" style="font-size:0.82rem;font-weight:600;color:var(--pine);">
+                <input id="toggle-dev-mode" type="checkbox" />
+                <span>Developer OCR Mode (inline telemetry)</span>
+              </label>
+              <button id="btn-open-dev-ocr" class="btn btn-sm btn-secondary" type="button" style="width:100%;">
+                <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="m8 9-3 3 3 3m8-6 3 3-3 3M14 5l-4 14"/></svg>
+                <span>Open Full OCR Data Explorer</span>
+              </button>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <!-- Ultra-Slim Simulated Demo Clock Strip -->
+    <div id="demo-clock-banner" class="demo-clock-strip hidden" role="status">
+      <svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <span id="banner-clock-text" class="tabular">Demo clock: 2026-12-18 19:30 Europe/Sarajevo</span>
+      <button id="btn-banner-live-clock" class="strip-link" type="button">Return to live clock</button>
+    </div>
+  </header>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <main class="container">
+    <!-- ==================== TAB 1: EXPLORE ==================== -->
+    <section id="tab-board" class="tab-panel active">
+      <!-- Desktop Asymmetrical Deep Pine Feature Hero (Hidden on mobile so first card sits above the fold) -->
+      <section id="feature-hero" class="feature-hero"></section>
+
+      <!-- Compact Search, Filters & Category Bar -->
+      <div class="explore-toolbar">
+        <div class="search-filter-row">
+          <div class="search-box">
+            <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="input-search" type="search" placeholder="Search food, donor, or area..." aria-label="Search surplus food" />
+          </div>
+          <button id="btn-toggle-filters" class="btn btn-sm btn-secondary" type="button" aria-expanded="false">
+            <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+            <span>Filters</span>
+          </button>
+        </div>
+
+        <!-- Always-Visible Slim Active Collector & Allergen Restrictions Strip -->
+        <div id="collector-safety-bar" class="restrictions-strip"></div>
+
+        <!-- Collapsible Collector / Area / Cutoff Panel -->
+        <div id="filters-panel" class="filters-panel hidden">
+          <label class="field">
+            <span>Active Collector Profile</span>
+            <select id="select-collector"></select>
+          </label>
+          <label class="field">
+            <span>Area</span>
+            <select id="select-area"><option value="ALL">All areas</option></select>
+          </label>
+          <label class="field">
+            <span>Van Cutoff (Collect By)</span>
+            <input id="input-cutoff" type="time" value="" />
+          </label>
+          <label class="field">
+            <span>Portions Needed Goal</span>
+            <input id="input-portions-goal" type="number" min="1" max="500" placeholder="e.g. 30" />
+          </label>
+        </div>
+
+        <!-- Dynamic Iconized Category Pills -->
+        <div id="category-pills" class="category-pills" role="group" aria-label="Food categories"></div>
+
+        <!-- Honest Unit-Grouped Shelter Pickup Plan Summary -->
+        <div id="van-run-summary" class="shelter-plan-card hidden"></div>
+      </div>
+
+      <!-- Open Now Grid -->
+      <div class="section-head">
+        <h2>Ready for pickup now</h2>
+        <span class="section-hint">Earliest deadline first · Tap any allergen or date chip for label proof</span>
+      </div>
+      <div id="claimable-grid" class="listings-grid"></div>
+
+      <!-- Upcoming Tonight Drawer -->
+      <details id="upcoming-drawer" class="safety-drawer safety-drawer-info">
+        <summary>
+          <span>Opening later tonight (<strong id="upcoming-count" class="tabular">0</strong>)</span>
+          <span class="drawer-sub">Safe for your profile · pickup window starts soon</span>
+        </summary>
+        <div id="upcoming-grid" class="listings-grid drawer-content"></div>
+      </details>
+
+      <!-- Blocked for Your Allergens Drawer -->
+      <details id="blocked-drawer" class="safety-drawer safety-drawer-danger">
+        <summary>
+          <span>Blocked for your allergens (<strong id="blocked-count" class="tabular">0</strong>)</span>
+          <span class="drawer-sub">Excluded automatically &amp; enforced on server (422)</span>
+        </summary>
+        <div id="blocked-grid" class="listings-grid drawer-content"></div>
+      </details>
+
+      <!-- Closed / Expired / Held / Claimed Drawer -->
+      <details id="other-drawer" class="safety-drawer">
+        <summary>
+          <span>Closed, Expired, Held, or Claimed (<strong id="other-count" class="tabular">0</strong>)</span>
+          <span class="drawer-sub">Shown for transparency — not reservable</span>
+        </summary>
+        <div id="other-grid" class="listings-grid drawer-content"></div>
+      </details>
+    </section>
+
+    <!-- ==================== TAB 2: DONOR (2-STEP CALM FLOW + HANDOVER) ==================== -->
+    <section id="tab-donor" class="tab-panel">
+      <div class="donor-layout">
+        <div class="panel-card">
+          <div class="stepper-head">
+            <div>
+              <h2 style="margin:0;font-size:1.3rem;">Share surplus food</h2>
+              <div id="donor-step-label" style="font-size:0.84rem;color:var(--muted);margin-top:2px;">Step 1 of 2 — Food details &amp; label photo</div>
+            </div>
+            <span id="donor-step-pill" class="nav-badge tabular">1 / 2</span>
+          </div>
+          <div class="step-progress-track"><div id="donor-progress-fill" class="step-progress-fill" style="width:50%;"></div></div>
+
+          <div id="donor-success-box" class="donor-success-card hidden"></div>
+
+          <form id="donor-post-form" class="stack-form">
+            <!-- STEP 1: FOOD & LABEL -->
+            <div id="donor-step-1" class="stack-form">
+              <label class="field">
+                <span>Donor Kitchen / Shop</span>
+                <select id="post-donor" required></select>
+              </label>
+
+              <div class="dropzone-card">
+                <label class="field">
+                  <span>Food Label Photo (Required for OCR allergen &amp; use-by proof)</span>
+                  <input id="post-label-file" type="file" accept="image/png,image/jpeg,image/webp" />
+                </label>
+                <div class="btn-row">
+                  <span style="font-size:0.78rem;color:var(--muted);">Or test offline OCR on provided pack labels:</span>
+                  <button id="btn-sample-p301" type="button" class="btn btn-sm btn-secondary">Test P-301.png (2h Valid)</button>
+                  <button id="btn-sample-p307" type="button" class="btn btn-sm btn-secondary">Test P-307.png (&gt;2h Blocked)</button>
+                  <button id="btn-sample-p318" type="button" class="btn btn-sm btn-warn">Test P-318.png (Expired)</button>
+                </div>
+                <div id="ocr-progress" class="ocr-stage-box hidden">
+                  <span class="spinner"></span>
+                  <span id="ocr-stage-text">Uploading label image...</span>
+                </div>
+                <div id="ocr-error" class="inline-alert inline-alert-danger hidden"></div>
+                <div id="ocr-preview-step1" class="hidden"></div>
+              </div>
+
+              <div class="dropzone-card" style="background:var(--ivory);">
+                <label class="field">
+                  <span>Optional Food Photo (Shown on Explore cards — separate from label proof)</span>
+                  <input id="post-food-photo-file" type="file" accept="image/png,image/jpeg,image/webp" />
+                </label>
+                <div id="food-photo-preview-wrap" class="hidden">
+                  <img id="food-photo-preview-img" class="food-photo-thumb" alt="Uploaded donor food preview" />
+                </div>
+              </div>
+
+              <div class="two-col">
+                <label class="field">
+                  <span>Food Item Name</span>
+                  <input id="post-item-name" type="text" required placeholder="e.g. Grilled sardines" />
+                </label>
+                <label class="field">
+                  <span>Category</span>
+                  <select id="post-food-type">
+                    <option value="baked goods">Baked goods</option>
+                    <option value="cooked meal">Cooked meal</option>
+                    <option value="ready-to-eat">Ready-to-eat</option>
+                    <option value="fresh produce">Fresh produce</option>
+                    <option value="packaged">Packaged</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="two-col">
+                <label class="field">
+                  <span>Quantity</span>
+                  <input id="post-quantity" type="text" required value="5" placeholder="e.g. 5 or 2-3 trays" />
+                </label>
+                <label class="field">
+                  <span>Unit</span>
+                  <input id="post-unit" type="text" value="portions" placeholder="portions / trays" />
+                </label>
+              </div>
+
+              <div class="two-col" style="align-items:end;">
+                <label class="checkbox-inline" style="font-size:0.84rem;font-weight:600;color:var(--pine);padding:8px 0;">
+                  <input id="post-made-on-site" type="checkbox" />
+                  <span>Made on site (City Food Safety 2h rule for cooked / ready-to-eat)</span>
+                </label>
+                <label class="field">
+                  <span>Prepared Time (auto from label OCR, YYYY-MM-DD HH:MM)</span>
+                  <input id="post-prepared-at" type="text" placeholder="e.g. 2026-12-18 18:10" />
+                </label>
+              </div>
+
+              <div class="btn-row" style="justify-content:flex-end;">
+                <button id="btn-donor-next" type="button" class="btn btn-primary">
+                  <span>Next: Window &amp; Label Check</span>
+                  <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- STEP 2: PICKUP WINDOW, EVIDENCE REVIEW & PUBLISH -->
+            <div id="donor-step-2" class="stack-form hidden">
+              <div class="two-col">
+                <label class="field">
+                  <span>Pickup From (24h)</span>
+                  <input id="post-pickup-from" type="time" required />
+                </label>
+                <label class="field">
+                  <span>Pickup Until (24h, blank holds for review)</span>
+                  <input id="post-pickup-until" type="time" />
+                </label>
+              </div>
+              <div id="donor-closes-hint" style="font-size:0.82rem;color:var(--muted);"></div>
+              <div id="donor-window-warning" class="inline-alert hidden"></div>
+
+              <div id="ocr-preview" class="panel-card hidden" style="margin:0;padding:14px;background:var(--sage-soft);"></div>
+              <div id="publish-block-reason" class="inline-alert hidden"></div>
+
+              <div class="btn-row" style="justify-content:space-between;">
+                <button id="btn-donor-back" type="button" class="btn btn-secondary">
+                  <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
+                  <span>Back to Step 1</span>
+                </button>
+                <div class="btn-row">
+                  <button id="btn-save-review" type="button" class="btn btn-warn hidden">
+                    Save to Human Review
+                  </button>
+                  <button id="btn-publish-listing" type="submit" class="btn btn-primary">
+                    Publish to Live Board
+                  </button>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Incoming Handover Tickets -->
+        <div class="panel-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
+            <h2 style="margin:0;font-size:1.2rem;">Incoming Handovers</h2>
+            <span class="live-meta-pill"><span class="sse-dot live"></span>Live SSE</span>
+          </div>
+          <p style="margin:0 0 14px;font-size:0.86rem;color:var(--muted);">
+            Confirm each ticket when collected in person inside the valid window. Repeat clicks are idempotent (counted once).
+          </p>
+          <div id="reservations-list" class="stack-form"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: HUMAN REVIEW ==================== -->
+    <section id="tab-review" class="tab-panel">
+      <div class="section-head">
+        <h2>Human Review ("Check by Hand")</h2>
+        <span class="section-hint">Typed drafts stay preserved during live sync · Field-specific holds &amp; version locking</span>
+      </div>
+      <div id="review-queue-list" class="review-list"></div>
+
+      <details id="reviewed-history-drawer" class="safety-drawer">
+        <summary>
+          <span>Immutable Review Audit Trail (<strong id="audit-count" class="tabular">0</strong> reviewed listings)</span>
+          <span class="drawer-sub">Every manual edit &amp; approval is permanently logged with before/after diffs</span>
+        </summary>
+        <div id="audit-history-list" class="drawer-content"></div>
+      </details>
+    </section>
+
+    <!-- ==================== TAB 4: CSR SPONSOR ==================== -->
+    <section id="tab-sponsor" class="tab-panel">
+      <section class="sponsor-banner">
+        <span class="hero-eyebrow" style="margin-bottom:8px;">PILOT HYPOTHESIS TO TEST · SIMULATED SAMPLE DATA</span>
+        <h2>Corporate CSR Verification Ledger</h2>
+        <p>
+          Proposed model: <strong>300 KM/month</strong> invoiced monthly covering up to <strong>5 donor locations</strong> in Sarajevo; donors and recipients use FoodRescue free. Recipient names and claim codes are omitted for privacy.
+        </p>
+      </section>
+
+      <div id="sponsor-kpis" class="kpi-grid"></div>
+
+      <div class="panel-card">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
+          <h2 style="margin:0;font-size:1.15rem;">Confirmed Handovers (Sponsored Locations Only)</h2>
+          <span class="section-hint">Updates live via SSE only after in-person confirmation</span>
+        </div>
+        <div class="table-wrap">
+          <table class="ledger-table">
+            <thead>
+              <tr>
+                <th>Handover #</th>
+                <th>Donor &amp; Area</th>
+                <th>Item &amp; Quantity</th>
+                <th>Recipient Type</th>
+                <th>Origin</th>
+                <th>Confirmed By</th>
+                <th>Time (Sarajevo)</th>
+              </tr>
+            </thead>
+            <tbody id="ledger-tbody"></tbody>
+          </table>
+        </div>
+        <details class="tech-details" style="margin-top:12px;">
+          <summary>How totals are verified</summary>
+          <p style="margin:6px 0 0;">
+            Scoped strictly to donors linked to the active 5-location pilot sponsor (excluding unsponsored locations such as D-06). Confirmed handover count comes exclusively from <code>SQL COUNT(*)</code> over <code>collections</code> and is reported separately from collected quantities grouped by compatible unit. No food safety certifications, partner endorsements, meals saved, or CO₂ estimates are claimed.
+          </p>
+        </details>
+      </div>
+      <div class="panel-card" style="margin-top:18px;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+          <div>
+            <h2 style="margin:0;font-size:1.15rem;">City Food Safety Spot-Check Log (2-Hour Rule)</h2>
+            <div style="font-size:0.82rem;color:var(--muted);margin-top:2px;">
+              Cooked meals &amp; ready-to-eat food made on site must be handed over within <strong>120 minutes</strong> of the preparation time on the label (overrides use-by date).
+            </div>
+          </div>
+          <span class="nav-badge tabular" id="spot-check-badge">Inspector Ready</span>
+        </div>
+        <div id="spot-check-kpis" class="kpi-grid" style="margin-bottom:12px;"></div>
+        <div class="table-wrap">
+          <table class="ledger-table">
+            <thead>
+              <tr>
+                <th>Item &amp; Donor</th>
+                <th>Prepared (Label)</th>
+                <th>2h Cutoff</th>
+                <th>Handed Over</th>
+                <th>Elapsed</th>
+                <th>Proof Source</th>
+              </tr>
+            </thead>
+            <tbody id="spot-check-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MOBILE FIXED 4-TAB BOTTOM BAR ==================== -->
+  <nav class="mobile-bottom-nav" role="tablist" aria-label="Mobile workspace navigation">
+    <button class="mobile-nav-btn active" role="tab" data-tab="board" aria-selected="true">
+      <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span>Explore</span>
+      <span class="mobile-nav-badge tabular" data-badge="board">0</span>
+    </button>
+    <button class="mobile-nav-btn" role="tab" data-tab="donor" aria-selected="false">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      <span>Donor</span>
+      <span class="mobile-nav-badge tabular" data-badge="donor">0</span>
+    </button>
+    <button class="mobile-nav-btn" role="tab" data-tab="review" aria-selected="false">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M12 3 4 7v6c0 5 3.5 7.5 8 8 4.5-.5 8-3 8-8V7l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg>
+      <span>Review</span>
+      <span class="mobile-nav-badge warn tabular" data-badge="review">0</span>
+    </button>
+    <button class="mobile-nav-btn" role="tab" data-tab="sponsor" aria-selected="false">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M3 17h18M6 17V9m6 8V5m6 12v-6"/></svg>
+      <span>Sponsor</span>
+      <span class="mobile-nav-badge tabular" data-badge="sponsor">0</span>
+    </button>
+  </nav>
+
+  <!-- ==================== PRE-RESERVATION CONFIRMATION SHEET / DIALOG ==================== -->
+  <div id="reserve-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="reserve-modal-title">
+    <div class="modal-backdrop" id="reserve-backdrop"></div>
+    <div class="modal-dialog modal-dialog-narrow">
+      <div class="modal-header">
+        <h3 id="reserve-modal-title">Confirm pickup reservation</h3>
+        <button id="btn-close-reserve" class="btn-icon" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div id="reserve-modal-body" class="modal-body-scroll"></div>
+    </div>
+  </div>
+
+  <!-- ==================== PERSISTENT MY PICKUPS DRAWER / MODAL ==================== -->
+  <div id="pickups-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="pickups-modal-title">
+    <div class="modal-backdrop" id="pickups-backdrop"></div>
+    <div class="modal-dialog modal-dialog-narrow">
+      <div class="modal-header">
+        <div>
+          <h3 id="pickups-modal-title">My Pickup Tickets</h3>
+          <div style="font-size:0.78rem;color:var(--muted);">Saved in SQLite · persists across page reloads</div>
+        </div>
+        <button id="btn-close-pickups" class="btn-icon" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div id="pickups-modal-body" class="modal-body-scroll"></div>
+    </div>
+  </div>
+
+  <!-- ==================== CLICK-TO-TRACE SPLIT-PANE EVIDENCE INSPECTOR ==================== -->
+  <div id="inspector-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="inspector-title">
+    <div class="modal-backdrop" id="inspector-backdrop"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h3 id="inspector-title">Label Evidence Inspector</h3>
+          <div id="inspector-subtitle" style="font-size:0.8rem;color:var(--muted);"></div>
+        </div>
+        <button id="btn-close-inspector" class="btn-icon" type="button" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="inspector-split">
+        <div class="inspector-left">
+          <div class="inspector-toolbar">
+            <label class="checkbox-inline">
+              <input id="toggle-all-boxes" type="checkbox" />
+              <span>Show all OCR lines</span>
+            </label>
+            <span id="inspector-ocr-meta" style="color:rgba(255,255,255,0.75);"></span>
+          </div>
+          <div class="image-stage" id="inspector-stage">
+            <img id="inspector-img" alt="Original uploaded food label" />
+            <svg id="inspector-svg" class="bbox-svg" preserveAspectRatio="none"></svg>
+          </div>
+        </div>
+
+        <div class="inspector-right">
+          <div id="inspector-active-finding" class="active-finding-box"></div>
+          <div>
+            <h4 style="margin:0 0 8px;font-size:0.84rem;color:var(--muted);">Extracted Findings &amp; Human Reviews (tap to highlight)</h4>
+            <div id="inspector-findings-list" class="inspector-findings-list"></div>
+          </div>
+          <details id="inspector-tech-details" class="tech-details">
+            <summary>Technical details (raw OCR, lines/bboxes, SHA-256, rule IDs)</summary>
+            <div id="inspector-tech-meta" style="margin:6px 0;"></div>
+            <pre id="inspector-raw-ocr"></pre>
+            <div id="inspector-dev-lines" style="margin-top:8px;"></div>
+            <div class="btn-row" style="margin-top:8px;">
+              <button id="btn-inspector-open-dev" class="btn btn-sm btn-secondary" type="button">Open in Full OCR Data Explorer</button>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== DEVELOPER FULL OCR DATA EXPLORER MODAL ==================== -->
+  <div id="dev-ocr-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="dev-ocr-title">
+    <div class="modal-backdrop" id="dev-ocr-backdrop"></div>
+    <div class="modal-dialog modal-dialog-xl">
+      <div class="modal-header">
+        <div>
+          <h3 id="dev-ocr-title">Developer OCR Data Explorer</h3>
+          <div style="font-size:0.8rem;color:var(--muted);">Live offline OCR lines, bounding boxes, rule findings, holds, and raw JSON across all listings</div>
+        </div>
+        <div class="btn-row">
+          <button id="btn-dev-refresh" class="btn btn-sm btn-secondary" type="button">Refresh</button>
+          <button id="btn-dev-copy-all" class="btn btn-sm btn-secondary" type="button">Copy All JSON</button>
+          <button id="btn-close-dev-ocr" class="btn-icon" type="button" aria-label="Close">&times;</button>
+        </div>
+      </div>
+      <div id="dev-ocr-body" class="modal-body-scroll"></div>
+    </div>
+  </div>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

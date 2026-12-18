@@ -1,0 +1,21 @@
+post_id,donor_id,item_name,food_type,portions,posted_at,pickup_from,pickup_until,label_file
+P-301,D-02,Chicken and rice,cooked meal,6,2026-12-18 18:45,19:30,21:30,labels/P-301.png
+P-302,D-01,Sourdough loaves,baked goods,8,2026-12-18 17:30,19:15,20:30,labels/P-302.png
+P-303,D-01,Cinnamon buns,baked goods,12,2026-12-18 17:35,19:15,20:30,labels/P-303.png
+P-304,D-03,Greek yogurt 500 g,packaged,5,2026-12-18 17:10,19:45,21:00,labels/P-304.png
+P-305,D-03,Mixed salad bowls,ready-to-eat,4,2026-12-18 16:30,19:45,21:00,labels/P-305.png
+P-306,D-04,Vegetable ramen broth,cooked meal,6,2026-12-18 19:00,20:00,21:30,labels/P-306.png
+P-307,D-04,Gyoza,cooked meal,4,2026-12-18 18:20,20:00,21:30,labels/P-307.png
+P-308,D-05,Ham and cheese sandwiches,ready-to-eat,7,2026-12-18 17:00,19:30,20:30,labels/P-308.png
+P-309,D-05,Tomato soup,packaged,5,2026-12-18 18:15,19:30,20:30,labels/P-309.png
+P-310,D-06,Lentil curry,cooked meal,10,2026-12-18 18:00,19:30,20:15,labels/P-310.png
+P-311,D-06,Bread rolls,baked goods,15,2026-12-18 18:00,19:30,20:15,labels/P-311.png
+P-312,D-02,Custard tarts,baked goods,9,2026-12-18 18:40,19:30,21:30,labels/P-312.png
+P-313,D-03,Bananas 3 kg,fresh produce,6,2026-12-18 17:15,19:45,21:00,labels/P-313.png
+P-314,D-01,Cinnamon buns,baked goods,12,2026-12-18 18:05,19:15,20:30,labels/P-314.png
+P-315,D-04,Fried rice,cooked meal,2-3 trays,2026-12-18 19:15,20:00,21:30,labels/P-315.png
+P-316,D-05,Hummus and falafel wraps,ready-to-eat,5,2026-12-18 18:30,20:00,20:30,labels/P-316.png
+P-317,D-02,Grilled sardines,cooked meal,6,2026-12-18 19:05,20:00,,labels/P-317.png
+P-318,D-03,Cheddar slices 200 g,packaged,4,2026-12-18 17:20,19:45,21:00,labels/P-318.png
+P-319,D-06,Vegetable lasagne,cooked meal,8,2026-12-18 18:00,19:30,20:15,labels/P-319.png
+P-320,D-04,Peanut noodle salad,ready-to-eat,4,2026-12-18 18:55,20:00,21:30,labels/P-320.png
